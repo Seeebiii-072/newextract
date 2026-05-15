@@ -1,0 +1,72 @@
+{
+  "info": {
+    "name": "AI Autofill Backend API",
+    "description": "Postman collection for testing AI Autofill Flask backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Test Server (GET /)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": [""]
+        },
+        "description": "Test if the server is running"
+      }
+    },
+    {
+      "name": "2. Extract Data from Document",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"apiKey\": \"sk-or-v1-YOUR-OPENROUTER-API-KEY-HERE\",\n  \"model\": \"openai/gpt-4o-mini\",\n  \"fileName\": \"resume.txt\",\n  \"fileType\": \"text/plain\",\n  \"fileData\": \"VGhpcyBpcyBhIHNhbXBsZSByZXN1bWUuCkpvaG4gRG9lCkVtYWlsOiBqb2huQGV4YW1wbGUuY29tClBob25lOiA1NTUtMTIzNApTa2lsczogUHl0aG9uLCBKYXZhU2NyaXB0LCBSZWFjdApFeHBlcmllbmNlOiA1IHllYXJzIGluIHNvZnR3YXJlIGRldmVsb3BtZW50\"\n}\n"
+        },
+        "url": {
+          "raw": "http://localhost:5000/ai/extract",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["ai", "extract"]
+        },
+        "description": "Extract profile data from an uploaded document"
+      }
+    },
+    {
+      "name": "3. Map Profile to Form Fields",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"apiKey\": \"sk-or-v1-YOUR-OPENROUTER-API-KEY-HERE\",\n  \"model\": \"openai/gpt-4o-mini\",\n  \"profile\": {\n    \"fullName\": \"John Doe\",\n    \"firstName\": \"John\",\n    \"lastName\": \"Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"phone\": \"555-123-4567\",\n    \"address\": \"123 Main St\",\n    \"city\": \"New York\",\n    \"linkedin\": \"https://linkedin.com/in/johndoe\",\n    \"website\": \"https://johndoe.com\",\n    \"role\": \"Senior Software Developer\",\n    \"company\": \"Tech Corp\",\n    \"yearsExp\": \"5\",\n    \"skills\": \"Python, JavaScript, React, Node.js, SQL\",\n    \"experience\": \"Experienced full-stack developer with expertise in building scalable web applications. Proficient in modern frontend and backend technologies.\"\n  },\n  \"fields\": [\n    {\n      \"label\": \"Full Name\",\n      \"name\": \"fullName\",\n      \"placeholder\": \"Enter your full name\",\n      \"type\": \"text\"\n    },\n    {\n      \"label\": \"Email Address\",\n      \"name\": \"email\",\n      \"placeholder\": \"Enter your email\",\n      \"type\": \"email\"\n    },\n    {\n      \"label\": \"Phone Number\",\n      \"name\": \"phone\",\n      \"placeholder\": \"Enter your phone\",\n      \"type\": \"tel\"\n    },\n    {\n      \"label\": \"Current Role\",\n      \"name\": \"role\",\n      \"placeholder\": \"Your job title\",\n      \"type\": \"text\"\n    },\n    {\n      \"label\": \"Skills\",\n      \"name\": \"skills\",\n      \"placeholder\": \"List your skills\",\n      \"type\": \"text\"\n    },\n    {\n      \"label\": \"Professional Summary\",\n      \"name\": \"experience\",\n      \"placeholder\": \"Tell us about yourself\",\n      \"type\": \"textarea\"\n    }\n  ],\n  \"siteContext\": \"LinkedIn profile update form\"\n}\n"
+        },
+        "url": {
+          "raw": "http://localhost:5000/ai/map",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["ai", "map"]
+        },
+        "description": "Map profile data to form fields using AI"
+      }
+    }
+  ]
+}

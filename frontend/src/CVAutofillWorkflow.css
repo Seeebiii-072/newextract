@@ -1,0 +1,486 @@
+.cv-workflow-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.cv-workflow-container h1 {
+  text-align: center;
+  color: white;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1em;
+  margin-bottom: 30px;
+}
+
+/* Step Cards */
+.step-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border-left: 5px solid #667eea;
+}
+
+.step-card.inactive {
+  opacity: 0.6;
+  background-color: #f9f9f9;
+}
+
+.step-card h2 {
+  color: #333;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.5em;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 10px;
+}
+
+.step-card h3 {
+  color: #555;
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 0.95em;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 1em;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* API Key Input */
+.api-key-input {
+  display: flex;
+  gap: 10px;
+}
+
+.api-key-input input {
+  flex: 1;
+}
+
+.hint {
+  font-size: 0.85em;
+  color: #666;
+  margin-top: 5px;
+}
+
+.hint a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hint a:hover {
+  text-decoration: underline;
+}
+
+/* File Upload */
+.file-input-wrapper {
+  position: relative;
+}
+
+#cv-file {
+  display: none;
+}
+
+.file-label {
+  display: block;
+  padding: 15px;
+  border: 2px dashed #667eea;
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  background-color: rgba(102, 126, 234, 0.05);
+  transition: all 0.3s;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.file-label:hover {
+  background-color: rgba(102, 126, 234, 0.1);
+  border-color: #764ba2;
+  color: #764ba2;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-right: 10px;
+  margin-top: 15px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  width: 100%;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 2px solid #ddd;
+}
+
+.btn-secondary:hover {
+  background-color: #e0e0e0;
+}
+
+.btn-danger {
+  background-color: #ff4757;
+  color: white;
+  padding: 8px 12px;
+  margin-right: 5px;
+  margin-top: 0;
+}
+
+.btn-danger:hover {
+  background-color: #ff3838;
+}
+
+/* Messages */
+.error-box,
+.success-box {
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  animation: slideIn 0.3s ease;
+}
+
+.error-box {
+  background-color: #ffe5e5;
+  color: #d32f2f;
+  border-left: 5px solid #d32f2f;
+}
+
+.success-box {
+  background-color: #e8f5e9;
+  color: #388e3c;
+  border-left: 5px solid #388e3c;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Profile Display */
+.profile-display {
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+}
+
+.profile-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95em;
+}
+
+.profile-item:last-child {
+  border-bottom: none;
+}
+
+.profile-item strong {
+  color: #667eea;
+  min-width: 150px;
+  display: inline-block;
+}
+
+/* Edit Form */
+.edit-form {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.edit-form .form-group {
+  margin-bottom: 12px;
+}
+
+.edit-form label {
+  margin-bottom: 5px;
+}
+
+.edit-form input {
+  padding: 8px;
+  font-size: 0.95em;
+}
+
+/* Field Editor */
+.field-editor {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1.5fr auto;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.field-editor input,
+.field-editor select {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.field-editor .btn-danger {
+  margin: 0;
+  padding: 8px 12px;
+}
+
+/* Form Preview */
+.form-preview {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.form-preview-item {
+  margin-bottom: 18px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.form-preview-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.form-preview-item label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 0.95em;
+}
+
+.preview-value {
+  background-color: white;
+  padding: 12px;
+  border: 2px solid #667eea;
+  border-radius: 4px;
+  color: #333;
+  font-size: 0.95em;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  word-break: break-word;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.action-buttons button {
+  flex: 1;
+  min-width: 150px;
+}
+
+/* Hint Box */
+.hint-box {
+  background-color: #fff3cd;
+  border: 2px solid #ffc107;
+  border-radius: 6px;
+  padding: 15px;
+  color: #856404;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cv-workflow-container {
+    padding: 15px;
+  }
+
+  .cv-workflow-container h1 {
+    font-size: 1.8em;
+  }
+
+  .step-card {
+    padding: 15px;
+  }
+
+  .field-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .api-key-input {
+    flex-direction: column;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-buttons button {
+    width: 100%;
+  }
+}
+
+/* Profile Image Section */
+.profile-image-section {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  border: 2px solid #ddd;
+}
+
+.profile-image-preview {
+  max-width: 150px;
+  max-height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #667eea;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 10px;
+}
+
+.image-label {
+  color: #666;
+  font-size: 0.9em;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Profile Textarea */
+.profile-textarea {
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.profile-input {
+  font-size: 1em;
+}
+
+/* Profile Link */
+.profile-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.profile-link:hover {
+  text-decoration: underline;
+  color: #764ba2;
+}
+
+/* Step Actions */
+.step-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.step-actions button {
+  flex: 1;
+  min-width: 150px;
+}
+
+.step-actions .btn-secondary {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 2px solid #ddd;
+}
+
+.step-actions .btn-primary {
+  width: auto;
+}
+
+/* Success Card */
+.success-card {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border: 2px solid #388e3c;
+  border-left: 5px solid #388e3c;
+}
+
+.success-card h2 {
+  color: #388e3c;
+  border-bottom-color: #388e3c;
+}
+
+.success-message {
+  font-size: 1.05em;
+  color: #555;
+  margin: 20px 0;
+  line-height: 1.6;
+}
